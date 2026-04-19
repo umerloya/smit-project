@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* HelpHub AI Design System */
+:root {
+  /* Warm beige background */
+  --background: oklch(0.96 0.01 85);
+  --foreground: oklch(0.25 0.02 60);
+  
+  /* Card styles - white/cream cards */
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: oklch(0.25 0.02 60);
+  
+  /* Popover */
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: oklch(0.25 0.02 60);
+  
+  /* Primary - Teal accent */
+  --primary: oklch(0.65 0.15 175);
+  --primary-foreground: oklch(1 0 0);
+  
+  /* Secondary - Light cream */
+  --secondary: oklch(0.97 0.01 85);
+  --secondary-foreground: oklch(0.25 0.02 60);
+  
+  /* Muted */
+  --muted: oklch(0.94 0.01 85);
+  --muted-foreground: oklch(0.5 0.02 60);
+  
+  /* Accent */
+  --accent: oklch(0.65 0.15 175);
+  --accent-foreground: oklch(1 0 0);
+  
+  /* Destructive - Red for High urgency */
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: oklch(1 0 0);
+  
+  /* Dark header */
+  --header: oklch(0.28 0.02 160);
+  --header-foreground: oklch(1 0 0);
+  
+  /* Tags */
+  --tag-category: oklch(0.65 0.15 175);
+  --tag-urgency-high: oklch(0.65 0.2 25);
+  --tag-urgency-medium: oklch(0.75 0.15 85);
+  --tag-urgency-low: oklch(0.65 0.15 175);
+  --tag-solved: oklch(0.65 0.15 145);
+  --tag-open: oklch(0.65 0.15 175);
+  
+  /* Border and input */
+  --border: oklch(0.9 0.01 85);
+  --input: oklch(0.97 0.01 85);
+  --ring: oklch(0.65 0.15 175);
+  
+  /* Charts */
+  --chart-1: oklch(0.65 0.15 175);
+  --chart-2: oklch(0.75 0.15 85);
+  --chart-3: oklch(0.65 0.2 25);
+  --chart-4: oklch(0.7 0.15 145);
+  --chart-5: oklch(0.6 0.12 280);
+  
+  --radius: 0.75rem;
+  
+  /* Sidebar */
+  --sidebar: oklch(0.99 0.005 85);
+  --sidebar-foreground: oklch(0.25 0.02 60);
+  --sidebar-primary: oklch(0.65 0.15 175);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.01 85);
+  --sidebar-accent-foreground: oklch(0.25 0.02 60);
+  --sidebar-border: oklch(0.9 0.01 85);
+  --sidebar-ring: oklch(0.65 0.15 175);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom tag styles */
+.tag {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium border;
+}
+
+.tag-category {
+  @apply bg-primary/10 text-primary border-primary/20;
+}
+
+.tag-urgency-high {
+  @apply bg-destructive/10 text-destructive border-destructive/20;
+}
+
+.tag-urgency-medium {
+  @apply bg-amber-100 text-amber-700 border-amber-200;
+}
+
+.tag-urgency-low {
+  @apply bg-primary/10 text-primary border-primary/20;
+}
+
+.tag-solved {
+  @apply bg-emerald-100 text-emerald-700 border-emerald-200;
+}
+
+.tag-open {
+  @apply bg-primary/10 text-primary border-primary/20;
+}
+
+/* Page header with gradient */
+.page-header {
+  @apply bg-header text-header-foreground rounded-2xl p-8 md:p-12;
+  background: linear-gradient(135deg, oklch(0.28 0.02 160) 0%, oklch(0.35 0.03 150) 100%);
+}
+
+/* Trust score badge */
+.trust-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20;
+}
